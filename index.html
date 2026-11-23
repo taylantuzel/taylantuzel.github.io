@@ -52,11 +52,11 @@
       grid-template-columns: repeat(4, 1fr);
       grid-template-areas:
         "hero hero hero mono"
-        "hero hero hero now"
-        "edu  edu  cal  lang"
-        "edu  edu  cal  focus"
-        "cert cert tutor tools"
-        "act  act  contact contact";
+        "hero hero hero lang"
+        "exp  exp  edu  edu"
+        "cal  focus cert cert"
+        "tools act act act"
+        "contact contact contact contact";
     }
     .card {
       background: var(--card); border-radius: var(--radius); padding: 26px;
@@ -121,15 +121,26 @@
     .pill.gold { background: var(--gold-soft); color: #8a6528; }
     .dfh-note { background: var(--gold-soft); color: #7a5a22; font-size: 0.85rem; font-weight: 500; border-radius: 12px; padding: 10px 14px; margin: 14px 0 2px; }
 
+    /* Experience */
+    .exp { grid-area: exp; background: var(--navy-2); color: #fff; }
+    .exp .label { color: #a9bbd4; }
+    .job { position: relative; padding-left: 18px; border-left: 1px solid rgba(255,255,255,0.18); padding-bottom: 22px; }
+    .job:last-child { padding-bottom: 0; }
+    .job::before { content: ""; position: absolute; left: -5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--navy-2); border: 2px solid #8ea2bf; }
+    .job.current::before { background: var(--gold); border-color: var(--gold); }
+    .job-date { font-size: 0.8rem; color: #a9bbd4; display: flex; align-items: center; gap: 8px; }
+    .job h3 { font-size: 1.02rem; font-weight: 700; line-height: 1.3; margin-top: 6px; }
+    .job .org { color: #b9c6d8; font-size: 0.86rem; margin-top: 3px; }
+    .job ul { margin-top: 10px; padding-left: 16px; font-size: 0.86rem; color: #d6dfeb; }
+    .job li { margin-bottom: 3px; }
+    .job li::marker { color: var(--gold); }
+
     /* CalSportfest */
-    .cal { grid-area: cal; background: var(--navy-2); color: #fff; display: flex; flex-direction: column; }
-    .cal .label { color: #a9bbd4; }
-    .cal .big { font-size: 3.2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--gold); }
-    .cal .unit { color: #d6dfeb; font-size: 0.95rem; margin-top: 6px; }
-    .cal .sep { height: 1px; background: rgba(255,255,255,0.15); margin: 20px 0; }
-    .cal h3 { font-size: 1.05rem; font-weight: 700; }
-    .cal p { color: #b9c6d8; font-size: 0.9rem; margin-top: 6px; }
-    .cal .foot { margin-top: auto; padding-top: 18px; font-size: 0.82rem; color: #8ea2bf; }
+    .cal { grid-area: cal; }
+    .cal .big { font-size: 2.3rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--gold); }
+    .cal .unit { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+    .cal h3 { font-size: 0.98rem; font-weight: 700; margin-top: 14px; }
+    .cal p { color: #3d4757; font-size: 0.86rem; margin-top: 3px; }
 
     /* Languages */
     .lang { grid-area: lang; }
@@ -164,13 +175,13 @@
 
     /* Activities */
     .act { grid-area: act; }
-    .act-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; list-style: none; }
+    .act-list { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px 20px; list-style: none; }
     .act-list li { font-size: 0.9rem; padding-left: 14px; position: relative; }
     .act-list li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
     .act-list small { display: block; color: var(--muted); font-size: 0.8rem; }
 
     /* Contact */
-    .contact { grid-area: contact; background: var(--navy); color: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .contact { grid-area: contact; background: var(--navy); color: #fff; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; }
     .contact .label { color: #9fb2cc; }
     .contact h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
     .contact-links { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -181,16 +192,19 @@
       .grid {
         grid-template-columns: repeat(2, 1fr);
         grid-template-areas:
-          "hero hero" "mono now" "edu edu" "cal lang" "cal focus"
-          "cert cert" "tutor tools" "act act" "contact contact";
+          "hero hero" "mono lang" "exp exp" "edu edu" "cal focus"
+          "cert cert" "tools tools" "act act" "contact contact";
       }
     }
     @media (max-width: 600px) {
       .page { padding: 16px 14px 24px; }
-      .grid { grid-template-columns: 1fr; grid-template-areas: "hero" "now" "edu" "cal" "lang" "focus" "cert" "tutor" "tools" "act" "contact"; }
+      .grid { grid-template-columns: 1fr; grid-template-areas: "hero" "exp" "edu" "cal" "lang" "focus" "cert" "tools" "act" "contact"; }
       .mono { display: none; }
       .hero { padding: 30px 24px; }
       .cert-grid, .act-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 960px) and (min-width: 601px) {
+      .act-list { grid-template-columns: 1fr 1fr; }
     }
     @media (prefers-reduced-motion: reduce) { .card { animation: none; opacity: 1; transform: none; } .pulse { animation: none; } }
   </style>
@@ -216,17 +230,6 @@
       <div class="circle">TT</div>
     </section>
 
-    <section class="card now">
-      <div class="label"><span class="pulse"></span> Currently</div>
-      <h3>Working Student, Finance and Administration</h3>
-      <div class="org">Internationale Projekt Consult · since 2024</div>
-      <ul>
-        <li>Accounts payable and invoice checks</li>
-        <li>Travel expense processing</li>
-        <li>Project database upkeep</li>
-      </ul>
-    </section>
-
     <section class="card edu">
       <div class="label">Education</div>
       <div class="degree">
@@ -246,14 +249,37 @@
       </div>
     </section>
 
+    <section class="card exp">
+      <div class="label">Experience</div>
+      <div class="job current">
+        <div class="job-date"><span class="pulse"></span> Oct 2024 – present</div>
+        <h3>Working Student, Finance and Administration</h3>
+        <div class="org">Internationale Projekt Consult GmbH · Frankfurt / Remote</div>
+        <ul>
+          <li>Accounts payable and invoice checks</li>
+          <li>Travel expense processing</li>
+          <li>Project database: data preparation, import and upkeep</li>
+          <li>Administrative support for international projects</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-date">Apr 2023 – Mar 2024</div>
+        <h3>Mathematics Tutor</h3>
+        <div class="org">Goethe University Frankfurt</div>
+        <ul>
+          <li>Led tutorials in Mathematics for Economists</li>
+          <li>Helped students with exercises and exam preparation</li>
+          <li>Graded exams and assignments</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="card cal">
-      <div class="label">Founder</div>
+      <div class="label">Founder · 2018 – 2020</div>
       <div class="big">2,000+</div>
       <div class="unit">participants from 25 schools</div>
-      <div class="sep"></div>
       <h3>CalSportfest, Istanbul</h3>
-      <p>I founded one of the largest high school sports festivals in Istanbul and led the volunteer team, sponsors, budget and logistics.</p>
-      <div class="foot">Founder &amp; General Coordinator · 2018 – 2020</div>
+      <p>Founded and led a high school sports festival.</p>
     </section>
 
     <section class="card lang">
@@ -282,13 +308,6 @@
         <div class="cert-item"><strong>Export Management Advanced Training</strong><span>SEPT Competence Center</span></div>
         <div class="cert-item"><strong>Strategy Consulting Job Simulation</strong><span>BCG · Forage</span></div>
       </div>
-    </section>
-
-    <section class="card tutor">
-      <div class="label">Teaching</div>
-      <h3>Mathematics Tutor</h3>
-      <div class="org">Goethe University Frankfurt · 2023 – 2024</div>
-      <p>Led tutorials in Mathematics for Economists and graded exams and assignments.</p>
     </section>
 
     <section class="card tools">
