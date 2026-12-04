@@ -8,229 +8,195 @@
 <meta name="description" content="Taylan Tüzel, master's student in Law and Finance (University of Angers) and European Financial Markets and Institutions (Leipzig University), working part-time in finance in Frankfurt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #FCFCFB;
-    --ink: #18223A;
-    --slate: #5A6274;
-    --rule: #D9DCE2;
-    --blue: #22408A;
-    --blue-soft: #E7EBF5;
-    --gutter: 10rem;
+    --bg: #FFFFFF;
+    --ink: #0E1A2B;
+    --slate: #5B6676;
+    --rule: #E3E6EB;
+    --eu: #003399;
+    --eu-mid: #4D70BF;
+    --eu-light: #B3C2E6;
   }
 
   * { box-sizing: border-box; }
-
   html { -webkit-text-size-adjust: 100%; }
 
   body {
     margin: 0;
-    background: var(--paper);
+    background: var(--bg);
     color: var(--ink);
-    font-family: "Source Serif 4", Georgia, serif;
-    font-size: 1.125rem;
-    line-height: 1.6;
-    font-variant-numeric: oldstyle-nums;
+    font-family: "Hanken Grotesk", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
   }
 
   a {
-    color: var(--blue);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
+    color: var(--eu);
+    text-decoration: none;
+    border-bottom: 1px solid var(--eu-light);
   }
-  a:hover { text-decoration-thickness: 2px; }
+  a:hover { border-bottom-color: var(--eu); }
   a:focus-visible {
-    outline: 2px solid var(--blue);
+    outline: 2px solid var(--eu);
     outline-offset: 3px;
     border-radius: 2px;
   }
 
   .page {
-    max-width: 54rem;
+    max-width: 66rem;
     margin: 0 auto;
-    padding: 5rem 1.5rem 3rem;
+    padding: 6rem 2rem 3rem;
   }
 
   /* Header */
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 22rem;
+    gap: 2rem 4rem;
+    align-items: end;
+  }
+
   .intro h1 {
-    font-size: clamp(2.6rem, 6vw, 3.75rem);
-    font-weight: 400;
-    font-variation-settings: "opsz" 60;
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-    margin: 0 0 0.6rem;
+    font-size: clamp(3.5rem, 10vw, 7.5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    margin: 0;
   }
+  .intro h1 span { display: block; }
 
+  .intro .side p { margin: 0 0 1rem; }
   .intro .role {
-    font-size: 1.25rem;
-    font-style: italic;
-    color: var(--slate);
-    margin: 0 0 2rem;
+    font-weight: 600;
+    font-size: 1.125rem;
   }
-
-  .intro .summary {
-    max-width: 36rem;
-    margin: 0 0 1.5rem;
-  }
+  .intro .summary { color: var(--slate); }
 
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.75rem;
+    gap: 0.5rem 1.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
+    font-weight: 500;
   }
 
-  /* Route */
-  .route {
-    margin: 4rem 0 4.5rem;
+  /* Timeline bar */
+  .bar {
+    margin: 5rem 0 4rem;
   }
-  .route ol {
-    position: relative;
+  .bar-track {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: 4fr 1fr 1fr;
+    gap: 3px;
   }
-  .route ol::before {
-    content: "";
-    position: absolute;
-    top: 0.42rem;
-    left: 0.42rem;
-    right: calc(25% - 0.42rem);
-    height: 1px;
-    background: var(--ink);
+  .seg {
+    height: 0.6rem;
     transform-origin: left center;
-    animation: draw 1.6s cubic-bezier(.6,.1,.2,1) 0.2s both;
+    animation: grow 0.9s cubic-bezier(.3,.7,.2,1) both;
   }
-  .route li {
-    position: relative;
-    padding-top: 1.6rem;
+  .seg:nth-child(1) { background: var(--eu); }
+  .seg:nth-child(2) { background: var(--eu-mid); animation-delay: 0.25s; }
+  .seg:nth-child(3) { background: var(--eu-light); animation-delay: 0.45s; }
+
+  .bar-labels {
+    display: grid;
+    grid-template-columns: 4fr 1fr 1fr;
+    gap: 3px;
+    margin-top: 0.75rem;
   }
-  .route li::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0.85rem;
-    height: 0.85rem;
-    border-radius: 50%;
-    background: var(--paper);
-    border: 1px solid var(--ink);
-    animation: dot 0.4s ease-out both;
-  }
-  .route li:nth-child(1)::before { animation-delay: 0.2s; }
-  .route li:nth-child(2)::before { animation-delay: 0.65s; }
-  .route li:nth-child(3)::before { animation-delay: 1.1s; }
-  .route li:nth-child(4)::before {
-    animation-delay: 1.55s;
-    background: var(--ink);
-  }
-  .route .city {
-    display: block;
-    font-size: 1.2rem;
-  }
-  .route .when {
-    display: block;
-    font-size: 0.95rem;
+  .bar-labels div { min-width: 0; }
+  .bar-labels .city { display: block; font-weight: 600; }
+  .bar-labels .years { display: block; color: var(--slate); font-size: 0.9375rem; }
+  .bar-note {
+    margin: 1rem 0 0;
     color: var(--slate);
+    font-size: 0.9375rem;
   }
 
-  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes dot  { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
   /* Sections */
   section.block {
     display: grid;
-    grid-template-columns: var(--gutter) 1fr;
-    column-gap: 2rem;
-    padding: 2.25rem 0;
-    border-top: 1px solid var(--rule);
+    grid-template-columns: 14rem 1fr;
+    gap: 1rem 4rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--ink);
   }
-
   section.block > h2 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    margin: 0;
-    line-height: 1.6;
-  }
-
-  .entries { margin: 0; padding: 0; list-style: none; }
-  .entries > li + li { margin-top: 1.6rem; }
-
-  .entry h3 {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     font-weight: 600;
     margin: 0;
   }
-  .entry .where {
-    margin: 0;
-    color: var(--slate);
-  }
-  .entry .when {
-    margin: 0;
-    color: var(--slate);
-    font-size: 0.95rem;
-    font-variant-numeric: lining-nums tabular-nums;
-  }
-  .entry p.detail {
-    margin: 0.4rem 0 0;
-    max-width: 34rem;
-  }
 
-  .tag {
-    display: inline-block;
-    font-size: 0.85rem;
-    padding: 0 0.5rem;
-    margin-left: 0.35rem;
-    border-radius: 3px;
-    background: var(--blue-soft);
-    color: var(--blue);
-    vertical-align: 0.1em;
+  .rows { margin: 0; padding: 0; list-style: none; }
+  .row {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0 1.5rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule);
   }
+  .row:first-child { padding-top: 0; }
+  .row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .row .when { color: var(--slate); }
+  .row h3 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  .row p { margin: 0; color: var(--slate); }
+  .row p.note { color: var(--ink); margin-top: 0.25rem; max-width: 36rem; }
 
   dl.facts {
     display: grid;
     grid-template-columns: 7.5rem 1fr;
-    gap: 0.5rem 1.5rem;
+    gap: 0.9rem 1.5rem;
     margin: 0;
   }
   dl.facts dt { color: var(--slate); }
   dl.facts dd { margin: 0; }
 
-  .plain { margin: 0; padding: 0; list-style: none; }
-  .plain li + li { margin-top: 0.35rem; }
-  .plain .note { color: var(--slate); }
-
-  .contact p { margin: 0 0 0.75rem; max-width: 34rem; }
+  .list { margin: 0; padding: 0; list-style: none; }
+  .list li {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .list li:first-child { padding-top: 0; }
+  .list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .list .by { color: var(--slate); }
 
   footer {
-    margin-top: 3rem;
+    margin-top: 2rem;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--rule);
-    font-size: 0.9rem;
+    border-top: 1px solid var(--ink);
     color: var(--slate);
+    font-size: 0.9375rem;
   }
 
-  @media (max-width: 680px) {
-    .page { padding-top: 3rem; }
-    section.block { grid-template-columns: 1fr; row-gap: 1rem; }
-    .route ol { grid-template-columns: repeat(2, 1fr); row-gap: 1.75rem; }
-    .route ol::before { display: none; }
-    dl.facts { grid-template-columns: 1fr; gap: 0; }
-    dl.facts dd { margin-bottom: 0.6rem; }
+  @media (max-width: 860px) {
+    .intro { grid-template-columns: 1fr; }
+    section.block { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 560px) {
+    .page { padding: 3.5rem 1.25rem 2rem; }
+    .bar { margin: 3.5rem 0 3rem; }
+    .bar-labels { grid-template-columns: 1fr; gap: 0.5rem; }
+    .row, dl.facts { grid-template-columns: 1fr; }
+    .row .when { font-size: 0.9375rem; }
+    dl.facts dd { margin-bottom: 0.5rem; }
+    dl.facts { gap: 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .route ol::before, .route li::before { animation: none; }
-  }
-
-  @media print {
-    .route ol::before, .route li::before { animation: none; }
-    .page { padding: 0; }
+    .seg { animation: none; }
   }
 </style>
 </head>
@@ -238,68 +204,80 @@
 <main class="page">
 
   <header class="intro">
-    <h1>Taylan Tüzel</h1>
-    <p class="role">Master's student in Law and Finance</p>
-    <p class="summary">I study in a French-German double degree at the University of Angers and Leipzig University, and I work part-time in the finance team of an international consulting firm in Frankfurt. I am interested in banking, monetary policy and EU financial regulation.</p>
-    <ul class="links">
-      <li><a href="mailto:taylantuzel@hotmail.com">taylantuzel@hotmail.com</a></li>
-      <!-- Replace taylan-tüzel-973a65305 with your LinkedIn username -->
-      <li><a href="https://www.linkedin.com/in/taylan-tüzel-973a65305/">LinkedIn</a></li>
-    </ul>
+    <h1><span>Taylan</span><span>Tüzel</span></h1>
+    <div class="side">
+      <p class="role">Master's student in Law and Finance</p>
+      <p class="summary">French-German double degree at the University of Angers and Leipzig University. Part-time in the finance team of an international consulting firm in Frankfurt. Interested in banking, monetary policy and EU financial regulation.</p>
+      <ul class="links">
+        <li><a href="mailto:taylantuzel@hotmail.com">taylantuzel@hotmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/taylan-tüzel-973a65305/">LinkedIn</a></li>
+      </ul>
+    </div>
   </header>
 
-  <nav class="route" aria-label="Where I have lived and studied">
-    <ol>
-      <li><span class="city">Istanbul</span><span class="when">until 2021</span></li>
-      <li><span class="city">Frankfurt</span><span class="when">2021–2025</span></li>
-      <li><span class="city">Leipzig</span><span class="when">2025–2026</span></li>
-      <li><span class="city">Angers</span><span class="when">2026–2027</span></li>
-    </ol>
-  </nav>
+  <div class="bar" role="img" aria-label="Frankfurt 2021 to 2025, Leipzig 2025 to 2026, Angers 2026 to 2027">
+    <div class="bar-track" aria-hidden="true">
+      <div class="seg"></div><div class="seg"></div><div class="seg"></div>
+    </div>
+    <div class="bar-labels" aria-hidden="true">
+      <div><span class="city">Frankfurt</span><span class="years">2021–2025</span></div>
+      <div><span class="city">Leipzig</span><span class="years">2025–2026</span></div>
+      <div><span class="city">Angers</span><span class="years">2026–2027</span></div>
+    </div>
+    <p class="bar-note">Before that, school in Istanbul.</p>
+  </div>
 
   <section class="block" aria-labelledby="edu">
     <h2 id="edu">Education</h2>
-    <ul class="entries">
-      <li class="entry">
-        <h3>M.Fin. Law and Finance <span class="tag">DFH scholarship</span></h3>
-        <p class="where">University of Angers, France</p>
-        <p class="when">2025–2027</p>
+    <ul class="rows">
+      <li class="row">
+        <span class="when">2025–2027</span>
+        <div>
+          <h3>M.Fin. Law and Finance</h3>
+          <p>University of Angers, France. DFH scholarship.</p>
+        </div>
       </li>
-      <li class="entry">
-        <h3>M.Sc. European Financial Markets and Institutions</h3>
-        <p class="where">Leipzig University, Germany</p>
-        <p class="when">2025–2027</p>
-        <p class="detail">Both master's degrees form one French-German double degree programme.</p>
+      <li class="row">
+        <span class="when">2025–2027</span>
+        <div>
+          <h3>M.Sc. European Financial Markets and Institutions</h3>
+          <p>Leipzig University, Germany. Double degree with Angers.</p>
+        </div>
       </li>
-      <li class="entry">
-        <h3>B.Sc. Economics and Business Administration</h3>
-        <p class="where">Goethe University Frankfurt</p>
-        <p class="when">2021–2025</p>
-        <p class="detail">Major in Finance and Accounting.</p>
+      <li class="row">
+        <span class="when">2021–2025</span>
+        <div>
+          <h3>B.Sc. Economics and Business Administration</h3>
+          <p>Goethe University Frankfurt. Major in Finance and Accounting.</p>
+        </div>
       </li>
     </ul>
   </section>
 
   <section class="block" aria-labelledby="exp">
     <h2 id="exp">Experience</h2>
-    <ul class="entries">
-      <li class="entry">
-        <h3>Working Student, Finance and Administration</h3>
-        <p class="where">Internationale Projekt Consult GmbH, Frankfurt</p>
-        <p class="when">Oct 2024 – present</p>
-        <p class="detail">I check and process supplier invoices and travel expenses, keep the project database up to date, and support the administration of international development projects.</p>
+    <ul class="rows">
+      <li class="row">
+        <span class="when">2024–now</span>
+        <div>
+          <h3>Working Student, Finance and Administration</h3>
+          <p>Internationale Projekt Consult GmbH, Frankfurt</p>
+        </div>
       </li>
-      <li class="entry">
-        <h3>Mathematics Tutor</h3>
-        <p class="where">Goethe University Frankfurt</p>
-        <p class="when">Apr 2023 – Mar 2024</p>
-        <p class="detail">I taught tutorials in Mathematics for Economists, helped students prepare for exams and graded assignments.</p>
+      <li class="row">
+        <span class="when">2023–2024</span>
+        <div>
+          <h3>Mathematics Tutor</h3>
+          <p>Goethe University Frankfurt</p>
+        </div>
       </li>
-      <li class="entry">
-        <h3>Founder and General Coordinator</h3>
-        <p class="where">CalSportfest, Istanbul</p>
-        <p class="when">2018–2020</p>
-        <p class="detail">I founded a high school sports festival and ran it with a team of volunteers. It grew to more than 2,000 participants from 25 schools.</p>
+      <li class="row">
+        <span class="when">2018–2020</span>
+        <div>
+          <h3>Founder and General Coordinator</h3>
+          <p>CalSportfest, Istanbul</p>
+          <p class="note">Inter-school sports festival with around 2,000 visitors, still held every year.</p>
+        </div>
       </li>
     </ul>
   </section>
@@ -308,41 +286,30 @@
     <h2 id="skills">Skills</h2>
     <dl class="facts">
       <dt>Languages</dt>
-      <dd>Turkish (native), English (C1, IELTS 8), German (C1, DSH 3), French (A1–A2, learning)</dd>
+      <dd>Turkish (native), English (C1, IELTS 8), German (C1, DSH 3), French (A1–A2)</dd>
       <dt>Tools</dt>
-      <dd>Excel, PowerPoint, Word, PACS (project management), R and Python (basic)</dd>
+      <dd>Excel, PowerPoint, Word, PACS, R and Python (basic)</dd>
     </dl>
   </section>
 
   <section class="block" aria-labelledby="certs">
     <h2 id="certs">Certificates</h2>
-    <ul class="plain">
-      <li>Financial Markets Certificate <span class="note">BVH</span></li>
-      <li>Sustainable Finance for Climate and Energy <span class="note">UNDP</span></li>
-      <li>Export Management Advanced Training <span class="note">SEPT Competence Center</span></li>
-      <li>Strategy Consulting Job Simulation <span class="note">BCG via Forage</span></li>
+    <ul class="list">
+      <li>Financial Markets Certificate <span class="by">BVH</span></li>
+      <li>Sustainable Finance for Climate and Energy <span class="by">UNDP</span></li>
+      <li>Export Management Advanced Training <span class="by">SEPT Competence Center</span></li>
+      <li>Strategy Consulting Job Simulation <span class="by">BCG via Forage</span></li>
     </ul>
   </section>
 
   <section class="block" aria-labelledby="beyond">
     <h2 id="beyond">Outside work</h2>
-    <ul class="plain">
-      <li>Social Coach at LIFE Initiative, giving free advice to internationals on German bureaucracy</li>
+    <ul class="list">
+      <li>Social Coach at LIFE Initiative, free advice for internationals on German bureaucracy</li>
       <li>Member of Finance Club Leipzig</li>
       <li>Buddy in the WiWir programme for international students</li>
       <li>Regular Model United Nations participant</li>
     </ul>
-  </section>
-
-  <section class="block contact" aria-labelledby="contact">
-    <h2 id="contact">Contact</h2>
-    <div>
-      <p>I am looking for an internship from April 2027. You can reach me by email or on LinkedIn.</p>
-      <ul class="links">
-        <li><a href="mailto:taylantuzel@hotmail.com">Send an email</a></li>
-        <li><a href="https://www.linkedin.com/in/taylan-tüzel-973a65305">LinkedIn</a></li>
-      </ul>
-    </div>
   </section>
 
   <footer>© 2026 Taylan Tüzel</footer>
